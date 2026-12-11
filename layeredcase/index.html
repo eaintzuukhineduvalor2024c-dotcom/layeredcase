@@ -1,0 +1,376 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LayeredCase | Interactive 3D Viewer</title>
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #15171d;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .app {
+      max-width: 1450px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .header p {
+      color: #a9adba;
+      margin-bottom: 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+    }
+
+    .panel, .viewer-panel {
+      background: #22252e;
+      border: 1px solid #383d49;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    h3 {
+      margin-top: 5px;
+      font-size: 16px;
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    button {
+      border: 1px solid #484e5d;
+      background: #303541;
+      color: white;
+      padding: 11px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #555d76;
+      border-color: #a5a9ff;
+    }
+
+    button.active {
+      background: #565b8d;
+      border-color: #a5a9ff;
+    }
+
+    .animation-list button {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 7px;
+    }
+
+    .viewer-panel {
+      min-width: 0;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 530px;
+      background: #1b1e26;
+      border-radius: 12px;
+      --poster-color: #1b1e26;
+    }
+
+    .viewer-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .viewer-title h2 {
+      font-size: 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .ar-button {
+      background: #6569aa;
+      border: none;
+      padding: 14px 22px;
+      font-size: 15px;
+    }
+
+    .Hotspot {
+      background: #6569aa;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      border: 2px solid white;
+      cursor: pointer;
+    }
+
+    .HotspotAnnotation {
+      background: #22252e;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .progress-bar {
+      height: 5px;
+      background: #383d49;
+    }
+
+    .update-bar {
+      height: 5px;
+      width: 0%;
+      background: #898cff;
+    }
+
+    .hide {
+      display: none;
+    }
+
+    .bottom-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .control-box {
+      background: #292d38;
+      border: 1px solid #414755;
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      model-viewer {
+        height: 400px;
+      }
+
+      .bottom-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div>
+      <h1>LayeredCase</h1>
+      <p>Premium Interactive 3D Product Viewer</p>
+    </div>
+    <span>3D PRODUCT EXPERIENCE</span>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT CONTROL PANEL -->
+    <aside class="panel">
+
+      <div class="section">
+        <h3>Material Variants</h3>
+        <div class="controls">
+          <button id="material-v1" data-variant="v1">Material v1</button>
+          <button id="material-v2" data-variant="v2">Material v2</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Animation Sequences</h3>
+        <div class="animation-list">
+
+          <button data-animation="final case (2)Action">
+            01 — Main Action
+          </button>
+
+          <button data-animation="Default(889F99AF-0AB3-41F7-94AD-C0763216007D)Action">
+            02 — Animation 02
+          </button>
+
+          <button data-animation="Default(D193EACB-36FE-4C58-BB6F-6FAC8BE25E3D)Action">
+            03 — Animation 03
+          </button>
+
+          <button data-animation="Default(2D35AE0E-69B7-4562-B164-57ED8331C9AC)Action.001">
+            04 — Animation 04
+          </button>
+
+          <button data-animation="Default(AEC6DBB1-9EF2-4285-80D3-A1C9D5C32E6D)Action">
+            05 — Animation 05
+          </button>
+
+        </div>
+
+        <div class="controls">
+          <button id="play-animation">▶ Play</button>
+          <button id="pause-animation">Ⅱ Pause</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Camera Presets</h3>
+        <div class="controls">
+          <button data-camera="front">Front</button>
+          <button data-camera="side">Side</button>
+          <button data-camera="top">Top</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>3D View Controls</h3>
+        <div class="controls">
+          <button id="rotate-button">↻ Auto Rotate</button>
+          <button id="zoom-in">＋ Zoom In</button>
+          <button id="zoom-out">－ Zoom Out</button>
+          <button id="reset-view">Reset View</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- 3D VIEWER -->
+    <section class="viewer-panel">
+
+      <div class="viewer-title">
+        <h2>3D Model Preview</h2>
+        <span>Interactive Experience</span>
+      </div>
+
+      <model-viewer
+        id="layered-viewer"
+        src="case_animations.glb"
+        ar
+        ar-modes="scene-viewer webxr quick-look"
+        camera-controls
+        camera-orbit="362.8deg 60.39deg 456.5m"
+        field-of-view="30deg"
+        tone-mapping="neutral"
+        shadow-intensity="1"
+        poster="poster.png"
+        interaction-prompt="auto">
+
+        <!-- ORIGINAL HOTSPOTS -->
+
+        <button class="Hotspot"
+          slot="hotspot-4"
+          data-surface="0 0 798 686 799 0.454 0.049 0.496"
+          data-visibility-attribute="visible">
+          <div class="HotspotAnnotation">Stable Base</div>
+        </button>
+
+        <button class="Hotspot"
+          slot="hotspot-14"
+          data-surface="1 0 238 239 926 2.544 -0.201 -1.343"
+          data-visibility-attribute="visible">
+          <div class="HotspotAnnotation">Middle Case</div>
+        </button>
+
+        <button class="Hotspot"
+          slot="hotspot-16"
+          data-surface="0 0 449 450 493 12.325 0.645 -11.969"
+          data-visibility-attribute="visible">
+          <div class="HotspotAnnotation">Top Layer for small utensils</div>
+        </button>
+
+        <!-- LOADING BAR -->
+
+        <div class="progress-bar hide" slot="progress-bar">
+          <div class="update-bar"></div>
+        </div>
+
+        <!-- MOBILE AR BUTTON -->
+
+        <button slot="ar-button" id="ar-button" class="ar-button">
+          View in Your Space (AR)
+        </button>
+
+        <div id="ar-prompt">
+          <img src="ar_hand_prompt.png" alt="AR instruction">
+        </div>
+
+      </model-viewer>
+
+      <div class="bottom-controls">
+
+        <div class="control-box">
+          <h3>Quick Camera Views</h3>
+          <div class="controls">
+            <button data-camera="front">Front View</button>
+            <button data-camera="side">Side View</button>
+            <button data-camera="top">Top View</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <h3>Viewer Information</h3>
+          <p>Rotate, zoom and explore the LayeredCase model.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+
+<script type="module"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
+</script>
+
+<script src="./script.js" defer></script>
+</body>
+</html>
